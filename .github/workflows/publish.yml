@@ -8,6 +8,15 @@ on:
         description: Git ref (release tag) to build and publish.
         required: true
         type: string
+    # If a caller does not pass the secret, `required: true` makes the run
+    # fail at once. Without it, the upload runs with an empty key. The check
+    # does not test the value of the secret.
+    secrets:
+      GALAXY_API_KEY:
+        description: >-
+          Ansible Galaxy API key. Pass the secret of the galaxy environment by
+          name.
+        required: true
   workflow_dispatch:
     inputs:
       ref:
@@ -19,6 +28,9 @@ jobs:
   deploy:
     name: Build and publish to Ansible Galaxy
     runs-on: ubuntu-latest
+    # GALAXY_API_KEY is a secret of this environment. Its required reviewers
+    # approve each upload.
+    environment: galaxy
     permissions:
       contents: read
     steps:
