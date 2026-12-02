@@ -36,4 +36,7 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       ref: ${{ needs.release-please.outputs.tag_name }}
-    secrets: inherit
+    # The caller must pass even an environment secret. Otherwise it is empty
+    # in publish.yml, and the run shows no error.
+    secrets:
+      GALAXY_API_KEY: ${{ secrets.GALAXY_API_KEY }}
